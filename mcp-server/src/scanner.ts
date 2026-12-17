@@ -148,8 +148,17 @@ async function collectDirStats(targetPath: string, topN = 10): Promise<DirStats>
   return { sizeBytes, fileCount, topFiles };
 }
 
+export function dedupePathsCaseInsensitive(paths: string[]): string[] {
+  const byLower = new Map<string, string>();
+  for (const p of paths) {
+    const normalized = normalizeWinPath(p);
+    byLower.set(normalized.toLowerCase(), normalized);
+  }
+  return [...byLower.values()];
+}
+
 async function findSteamRoots(): Promise<string[]> {
-  const roots = new Set<string>();
+  const rawRoots: string[] = [];
   const defaultSteam = 'C:\\Program Files (x86)\\Steam';
 
   try {
@@ -161,17 +170,18 @@ async function findSteamRoots(): Promise<string[]> {
     const match = stdout.match(/SteamPath\s+REG_SZ\s+(.+)/i);
     if (match?.[1]) {
       const p = match[1].trim().replace(/\//g, '\\');
-      if (fs.existsSync(p)) roots.add(normalizeWinPath(p));
+      if (fs.existsSync(p)) rawRoots.push(p);
     }
   } catch {
     // Fall back to default Steam path
   }
 
   if (fs.existsSync(defaultSteam)) {
-    roots.add(defaultSteam);
+    rawRoots.push(defaultSteam);
   }
 
-  const libs = new Set<string>(roots);
+  const roots = dedupePathsCaseInsensitive(rawRoots);
+  const rawLibs: string[] = [...roots];
   for (const root of roots) {
     const vdfPath = path.win32.join(root, 'steamapps', 'libraryfolders.vdf');
     if (fs.existsSync(vdfPath)) {
@@ -180,8 +190,8 @@ async function findSteamRoots(): Promise<string[]> {
         for (const line of text.split(/\r?\n/)) {
           const m = line.match(/"path"\s+"([^"]+)"/i);
           if (m?.[1]) {
-            const libPath = normalizeWinPath(m[1].replace(/\\\\/g, '\\'));
-            if (fs.existsSync(libPath)) libs.add(libPath);
+            const libPath = m[1].replace(/\\\\/g, '\\');
+            if (fs.existsSync(libPath)) rawLibs.push(libPath);
           }
         }
       } catch {
@@ -190,7 +200,7 @@ async function findSteamRoots(): Promise<string[]> {
     }
   }
 
-  return [...libs];
+  return dedupePathsCaseInsensitive(rawLibs);
 }
 
 export async function findSteamLeftovers(minSizeBytes: number): Promise<CleanupCandidate[]> {

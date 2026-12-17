@@ -45,7 +45,7 @@ function Copy-SkillFolder([string]$Destination) {
 }
 
 if ($Target -in @('all', 'antigravity')) {
-  Copy-SkillFolder (Join-Path $env:USERPROFILE '.gemini\antigravity\skills\clean')
+  Copy-SkillFolder (Join-Path $env:USERPROFILE '.gemini\config\skills\clean')
   Write-Host "`n[Antigravity] Add this to $env:USERPROFILE\.gemini\config\mcp_config.json:" -ForegroundColor Yellow
   Write-Host @"
 {

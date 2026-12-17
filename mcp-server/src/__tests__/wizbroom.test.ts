@@ -4,7 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { checkPathSafety } from '../safety.js';
-import { deletePaths, inspectPath } from '../scanner.js';
+import {
+  dedupePathsCaseInsensitive,
+  deletePaths,
+  inspectPath,
+} from '../scanner.js';
 import { parseWizTreeCsv } from '../wiztree.js';
 
 test('parseWizTreeCsv handles BOM, preamble, quoted commas, and folder flags', () => {
@@ -69,4 +73,13 @@ test('deletePaths respects dry-run and deletes approved temp directory cleanly',
   } finally {
     await fs.promises.rm(tempRoot, { recursive: true, force: true });
   }
+});
+
+test('dedupePathsCaseInsensitive collapses Windows case-differing Steam paths', () => {
+  const deduped = dedupePathsCaseInsensitive([
+    'c:\\program files (x86)\\steam',
+    'C:\\Program Files (x86)\\Steam\\',
+  ]);
+  assert.equal(deduped.length, 1);
+  assert.equal(deduped[0], 'C:\\Program Files (x86)\\Steam');
 });
