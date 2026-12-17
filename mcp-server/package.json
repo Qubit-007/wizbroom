@@ -1,0 +1,24 @@
+{
+  "name": "wizbroom-mcp",
+  "version": "0.1.0",
+  "description": "WizTree-powered MCP server for sweeping dev caches, GPU shader caches, and uninstalled game leftovers.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "wizbroom-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "tsc && node --test dist/__tests__/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.2"
+  },
+  "license": "MIT"
+}

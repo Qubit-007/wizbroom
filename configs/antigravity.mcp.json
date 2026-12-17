@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wizbroom": {
+      "command": "node",
+      "args": ["C:/path/to/wizbroom/mcp-server/dist/index.js"]
+    }
+  }
+}

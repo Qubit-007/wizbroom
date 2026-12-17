@@ -1,0 +1,10 @@
+{
+  "name": "wizbroom",
+  "version": "0.1.0",
+  "description": "WizTree-powered MCP server & /clean skill for sweeping dev caches, GPU shader caches, and uninstalled game leftovers.",
+  "author": {
+    "name": "ByteForge"
+  },
+  "license": "MIT",
+  "keywords": ["wiztree", "cleanup", "disk-space", "mcp", "windows", "cache"]
+}

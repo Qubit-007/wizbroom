@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml (replace with your cloned path)
+[mcp_servers.wizbroom]
+command = "node"
+args = ["C:/path/to/wizbroom/mcp-server/dist/index.js"]
