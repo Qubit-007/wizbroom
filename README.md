@@ -6,6 +6,48 @@ Built with **Antigravity**.
 
 ---
 
+## Install via Your AI Agent (Just Paste This Repo Link)
+
+Anyone can install `wizbroom` (the MCP server, **WizTree**, and the `/clean` skill) simply by pasting this repository link into their AI coding agent and sending:
+
+> **Prompt for your agent:**  
+> `Install wizbroom from https://github.com/Qubit-007/wizbroom — clone it to %USERPROFILE%\.wizbroom and run scripts\install.ps1 (building the MCP server, installing WizTree, and adding the /clean skill and MCP server to my agent).`
+
+### What `install.ps1` Automates for Each Agent
+
+| Agent | `/clean` Skill & Command Installed To | MCP Server Registered In |
+| :--- | :--- | :--- |
+| **Antigravity** | `%USERPROFILE%\.gemini\config\plugins\wizbroom\` (`plugin.json` + `skills/clean/`) | `%USERPROFILE%\.gemini\config\plugins\wizbroom\mcp_config.json` |
+| **Claude Code** | `%USERPROFILE%\.claude\skills\clean\` + `%USERPROFILE%\.claude\commands\clean.md` | `claude mcp add -s user wizbroom ...` (or `%USERPROFILE%\.claude.json`) |
+| **OpenAI Codex** | `%USERPROFILE%\.agents\skills\clean\` | `%USERPROFILE%\.codex\config.toml` (`[mcp_servers.wizbroom]`) |
+| **GitHub Copilot** | `%APPDATA%\Code\User\prompts\clean.prompt.md` + `%USERPROFILE%\.copilot\skills\clean\` | `%APPDATA%\Code\User\mcp.json` (`servers.wizbroom`) |
+
+After installation, reload/restart your agent session (or enable `wizbroom` under **Customizations** in Antigravity), then type `/clean` in chat.
+
+---
+
+## One-Line Manual Install (Windows PowerShell)
+
+```powershell
+git clone https://github.com/Qubit-007/wizbroom.git "$env:USERPROFILE\.wizbroom"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.wizbroom\scripts\install.ps1"
+```
+
+Or target a single agent (and pass `-SkipWizTree` if you already manage WizTree yourself or want fallback-only mode):
+
+```powershell
+.\scripts\install.ps1 -Target antigravity   # or claude | codex | copilot | all
+.\scripts\install.ps1 -Target claude -SkipWizTree
+```
+
+You can also use the bootstrapper directly inside an existing script:
+
+```powershell
+.\scripts\bootstrap.ps1 -Target all
+```
+
+---
+
 ## What It Does
 
 - **WizTree MFT Integration (`scan_disk_wiztree`)**: Drives `WizTree64.exe /export=...` to pinpoint the biggest disk hogs on NTFS drives in seconds.
@@ -18,46 +60,6 @@ Built with **Antigravity**.
 - **Hard Guardrails (`delete_paths`)**:
   - Defaults to `confirm: false` (dry run) and `use_recycle_bin: true`.
   - Refuses to delete drive roots, `C:\Windows`, restore points, `pagefile.sys`, `Package Cache`, `%USERPROFILE%`, `Downloads`, `Documents`, `OneDrive` roots, `.git`, `.ssh`, `.cargo\bin`, or `.rustup`.
-
----
-
-## Quickstart (Windows)
-
-```powershell
-git clone https://github.com/<your-username>/wizbroom.git
-cd wizbroom
-
-# Build the MCP server, install the /clean skill, and optionally install WizTree
-.\scripts\install.ps1 -InstallWizTree
-```
-
-Or install for a single agent:
-
-```powershell
-.\scripts\install.ps1 -Target antigravity   # or claude | codex | copilot
-```
-
----
-
-## Agent Setup
-
-### Antigravity
-- Ships with `plugin.json`, `mcp_config.json`, `AGENTS.md`, and `skills/clean/SKILL.md`.
-- Or add globally to `~/.gemini/config/mcp_config.json` (see [configs/antigravity.mcp.json](./configs/antigravity.mcp.json)).
-
-### Claude Code
-- Ships with `.claude-plugin/plugin.json`, `.mcp.json`, and `.claude/commands/clean.md` (`/clean`).
-- Register globally with:
-  ```powershell
-  claude mcp add wizbroom -- node "C:/path/to/wizbroom/mcp-server/dist/index.js"
-  ```
-
-### OpenAI Codex CLI
-- Reads `AGENTS.md` and `skills/clean/SKILL.md` (copied to `~/.agents/skills/clean` by `install.ps1`).
-- Add `[mcp_servers.wizbroom]` to `~/.codex/config.toml` (see [configs/codex.config.toml](./configs/codex.config.toml)).
-
-### GitHub Copilot (VS Code)
-- Ships with `.github/copilot-instructions.md` and [configs/copilot.mcp.json](./configs/copilot.mcp.json) for `.vscode/mcp.json`.
 
 ---
 

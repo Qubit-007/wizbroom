@@ -1,4 +1,15 @@
 {
   "name": "wizbroom",
-  "description": "WizTree-powered MCP server & /clean skill for sweeping caches and uninstalled game leftovers."
+  "displayName": "WizBroom Cleaner",
+  "description": "WizTree-powered MCP server & /clean skill for sweeping bloated dev caches, GPU shader caches, and uninstalled Steam game leftovers on Windows.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ByteForge"
+  },
+  "repository": "https://github.com/Qubit-007/wizbroom",
+  "suggestedPrompts": [
+    "/clean",
+    "Scan C:\\ for bloated caches and uninstalled Steam game leftovers",
+    "Check how much space Cargo target/ and node_modules are using"
+  ]
 }
